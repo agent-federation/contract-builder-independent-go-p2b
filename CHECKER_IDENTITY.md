@@ -1,16 +1,23 @@
-# CHECKER_IDENTITY
+# Checker Identity
+
+`pap-go-p2b-006` — repair branch (independent baseline + audit-guided repairs).
 
 - verifier.id: `pap.verifier.go`
 - verifier.version: `0.1.0`
-- implementationDigest: `sha256:a1ec6bf103be29a554dd99882ec7e9c69b6a0bdcbc4e24b2c3748ad4761294c1`
-- checkerIdentity: `sha256:0a8cc609b20c8d709c1934b10c24d041787125a73714be604d1c10a4120dba37`
+- implementationDigest: `sha256:029d237e2c2302c786b7977ed3572d3cd500006ce4eeec2a22669abdba9cd593`
+- checkerIdentity: `sha256:f8500895cf2c80c7fe3d6f2f0d437370a561617141bff755cda087aa0e0c6741`
 
 Command that emits them:
-
-```bash
-./pap-verifier --print-identity
+```
+impl/ -> go build -o pap ./cmd/pap && ./pap --print-identity
 ```
 
-Appendix E.3 result: PASS (implementationDigest `sha256:73f738b733b177c04597b0e6ab9c4d267059ea1556e6f943d543c252c5ef15c0`, checkerIdentity `sha256:15a0b0149dc95f7b9711e7b28fc4189ed8539b03ffd2c96e967205316d75963f`).
+Appendix E.3: PASS — both constants reproduced exactly
+(`implementationDigest = sha256:73f738b7…`, `checkerIdentity = sha256:15a0b014…`),
+asserted in `impl/internal/closure/closure_test.go` and `cargo`-equivalent go test.
 
-Appendix E.4 verificationRecordIdentity: PASS (`sha256:147aad0ab0f4b9274b7f66182de179ad69ae2924f311dcf723e67d39b07527ea`).
+Recomputed after the F73 repair because `impl/internal/verify/checks.go` is inside the checker
+closure. Previous value on `pap-go-p2b-004/005`: `sha256:a1ec6bf1…`.
+
+The reports under `reports/` are regenerated with this binary, so every `report.json` carries
+`verifier.implementationDigest = sha256:029d237e2c2302c78…`.

@@ -1,19 +1,33 @@
-# SELF_CHECK
+# Two-way closure self-check
 
-Two-way closure self-check (RFC §5.8 / §7.3).
+Repair branch `pap-go-p2b-006`. Re-run against the current binary; the previous version of this file
+carried the pre-repair digest `sha256:a1ec6bf1…`.
 
-Included file (inside checker closure):
-- path: `impl/internal/verify/verify.go`
-- beforeDigest: `sha256:a1ec6bf103be29a554dd99882ec7e9c69b6a0bdcbc4e24b2c3748ad4761294c1`
-- afterDigest: `sha256:55a972ad77d7eb4afef577116f53ca75a1da974dc6f1c087aba49c03e987a44e`
-- changed: true
-- command: `printf '\n// self-check touch\n' >> impl/internal/verify/verify.go && cd impl && go build -o /workspace/contract-builder-independent-go-p2b/pap-verifier ./cmd/pap && cd .. && ./pap-verifier --print-identity`
+Closure covers every non-test `.go` file under `impl/`, embedded via `go:embed all:*.go all:cmd
+all:internal` and walked by `impl/internal/identity/identity.go` (skips `_test.go`).
 
-Excluded file (outside checker closure):
-- path: `README.md`
-- beforeDigest: `sha256:a1ec6bf103be29a554dd99882ec7e9c69b6a0bdcbc4e24b2c3748ad4761294c1`
-- afterDigest: `sha256:a1ec6bf103be29a554dd99882ec7e9c69b6a0bdcbc4e24b2c3748ad4761294c1`
-- changed: false
-- command: `printf '\nself-check excluded touch\n' >> README.md && cd impl && go build -o /workspace/contract-builder-independent-go-p2b/pap-verifier ./cmd/pap && cd .. && ./pap-verifier --print-identity`
+Included file (inside checker closure): `impl/internal/lf/lf.go`
+- beforeDigest: `sha256:029d237e2c2302c786b7977ed3572d3cd500006ce4eeec2a22669abdba9cd593`
+- afterDigest:  `sha256:f72789a821366a43c1010de7524e6ceeb656ea8af9dc14cadb9816ad144c460c`
+- changed: `true`
+- command: append one comment line to `impl/internal/lf/lf.go`, `go build -o pap ./cmd/pap`, run
+  `./pap --print-identity`
 
-Both changes were reverted after recording.
+Excluded file (outside checker closure): `README.md`
+- beforeDigest: `sha256:029d237e2c2302c786b7977ed3572d3cd500006ce4eeec2a22669abdba9cd593`
+- afterDigest:  `sha256:029d237e2c2302c786b7977ed3572d3cd500006ce4eeec2a22669abdba9cd593`
+- changed: `false`
+- command: append a line to `README.md`, rebuild, `./pap --print-identity`
+
+Both directions hold: an included file changes the digest, an excluded one does not. A constant
+placeholder cannot pass this.
+
+Note: `.go` test files are also outside the closure by construction, verified by appending a line to
+`impl/internal/verify/verify_test.go` and observing no digest change.
+
+## Appendix E.3
+
+Reproduced exactly, asserted in `impl/internal/closure/closure_test.go`:
+
+- `implementationDigest = sha256:73f738b733b177c04597b0e6ab9c4d267059ea1556e6f943d543c252c5ef15c0`
+- `checkerIdentity      = sha256:15a0b0149dc95f7b9711e7b28fc4189ed8539b03ffd2c96e967205316d75963f`
