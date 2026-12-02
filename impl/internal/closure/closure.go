@@ -7,12 +7,12 @@ import (
 )
 
 type FileRec struct {
-	Path string
+	Path  string
 	Bytes []byte
 }
 type DepRec struct {
-	Name string
-	Version string
+	Name      string
+	Version   string
 	Integrity string
 }
 
@@ -22,7 +22,9 @@ func Digest(kind, id, version string, files []FileRec, deps []DepRec) string {
 	sort.Slice(fs, func(i, j int) bool { return fs[i].Path < fs[j].Path })
 	ds := append([]DepRec(nil), deps...)
 	sort.Slice(ds, func(i, j int) bool {
-		if ds[i].Name != ds[j].Name { return ds[i].Name < ds[j].Name }
+		if ds[i].Name != ds[j].Name {
+			return ds[i].Name < ds[j].Name
+		}
 		return ds[i].Version < ds[j].Version
 	})
 	records := [][]byte{}

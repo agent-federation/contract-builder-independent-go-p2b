@@ -6,8 +6,8 @@ import (
 
 	"pap-verifier/internal/hashutil"
 	"pap-verifier/internal/identity"
-	"pap-verifier/internal/lf"
 	"pap-verifier/internal/jcs"
+	"pap-verifier/internal/lf"
 	"pap-verifier/internal/pkg"
 )
 
@@ -212,8 +212,8 @@ func evalDigestIntegrity(p *pkg.Package, manifest map[string]interface{}, pkgIde
 	rec["diagnostics"] = []interface{}{}
 	// checker
 	rec["checker"] = map[string]interface{}{
-		"id":                  identity.CheckerID,
-		"version":             identity.CheckerVersion,
+		"id":                   identity.CheckerID,
+		"version":              identity.CheckerVersion,
 		"implementationDigest": identity.ImplementationDigest,
 	}
 	return outcome, rec
@@ -248,7 +248,7 @@ func evalSourceQuote(p *pkg.Package, manifest map[string]interface{}, pkgIdentit
 			// verify digest
 			computed := hashutil.H("pap.claims.v1", data)
 			if computed != provDigest {
-				// claim mismatch; treat as package integrity fail, but check? 
+				// claim mismatch; treat as package integrity fail, but check?
 			}
 			v, err := jcs.Parse(data)
 			if err != nil {
@@ -270,11 +270,20 @@ func evalSourceQuote(p *pkg.Package, manifest map[string]interface{}, pkgIdentit
 						eid := getStr(bm, "entityId")
 						sid := getStr(bm, "sourceId")
 						loc, _ := bm["locator"].(map[string]interface{})
-						start := int64(0); end := int64(0)
-						if v, ok := loc["start"].(int64); ok { start = v }
-						if v, ok := loc["start"].(float64); ok { start = int64(v) }
-						if v, ok := loc["end"].(int64); ok { end = v }
-						if v, ok := loc["end"].(float64); ok { end = int64(v) }
+						start := int64(0)
+						end := int64(0)
+						if v, ok := loc["start"].(int64); ok {
+							start = v
+						}
+						if v, ok := loc["start"].(float64); ok {
+							start = int64(v)
+						}
+						if v, ok := loc["end"].(int64); ok {
+							end = v
+						}
+						if v, ok := loc["end"].(float64); ok {
+							end = int64(v)
+						}
 						tuple := eid + "|" + sid + "|" + fmt.Sprintf("%d|%d", start, end)
 						if seenBindingID[bid] || seenTuple[tuple] {
 							dupFound = true
@@ -413,8 +422,8 @@ func evalSourceQuote(p *pkg.Package, manifest map[string]interface{}, pkgIdentit
 	rec["witnesses"] = witnesses
 	rec["diagnostics"] = []interface{}{}
 	rec["checker"] = map[string]interface{}{
-		"id":                  identity.CheckerID,
-		"version":             identity.CheckerVersion,
+		"id":                   identity.CheckerID,
+		"version":              identity.CheckerVersion,
 		"implementationDigest": identity.ImplementationDigest,
 	}
 	// ensure subjectDigests has claims
@@ -686,8 +695,8 @@ func evalRelationConsistency(p *pkg.Package, manifest map[string]interface{}, pk
 	}}
 	rec["diagnostics"] = []interface{}{}
 	rec["checker"] = map[string]interface{}{
-		"id":                  identity.CheckerID,
-		"version":             identity.CheckerVersion,
+		"id":                   identity.CheckerID,
+		"version":              identity.CheckerVersion,
 		"implementationDigest": identity.ImplementationDigest,
 	}
 	return outcome, rec

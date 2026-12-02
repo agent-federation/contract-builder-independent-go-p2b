@@ -2,8 +2,8 @@
 
 - verifier.id: `pap.verifier.go`
 - verifier.version: `0.1.0`
-- implementationDigest: `sha256:3a47cfcf1c4b676c71e361433add0ef41889e33839e6540b96cef6ffea47985a`
-- checkerIdentity: `sha256:36b14130312f8bcb533fc2b9da4d64f0d35ed0f273a0d2cf851c6af3ae5607b1`
+- implementationDigest: `sha256:a1ec6bf103be29a554dd99882ec7e9c69b6a0bdcbc4e24b2c3748ad4761294c1`
+- checkerIdentity: `sha256:0a8cc609b20c8d709c1934b10c24d041787125a73714be604d1c10a4120dba37`
 
 Command that emits them:
 

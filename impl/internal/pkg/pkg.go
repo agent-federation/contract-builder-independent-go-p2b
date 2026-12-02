@@ -12,11 +12,11 @@ import (
 )
 
 type Package struct {
-	Root         string
-	ManifestRaw  []byte
-	Manifest     map[string]interface{}
-	Files        map[string][]byte // relative path -> bytes
-	AllFiles     []string
+	Root        string
+	ManifestRaw []byte
+	Manifest    map[string]interface{}
+	Files       map[string][]byte // relative path -> bytes
+	AllFiles    []string
 }
 
 func Load(root string) (*Package, error) {

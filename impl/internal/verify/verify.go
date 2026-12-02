@@ -25,10 +25,10 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 
 	// verifier
 	report["verifier"] = map[string]interface{}{
-		"id":                  identity.CheckerID,
-		"version":             identity.CheckerVersion,
+		"id":                   identity.CheckerID,
+		"version":              identity.CheckerVersion,
 		"implementationDigest": identity.ImplementationDigest,
-		"checkerIdentities":   []interface{}{identity.CheckerIdentity},
+		"checkerIdentities":    []interface{}{identity.CheckerIdentity},
 	}
 
 	// package
@@ -39,9 +39,9 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 		pkgIdentity = p.PackageIdentity()
 	}
 	report["package"] = map[string]interface{}{
-		"identity":  nullableStr(pkgIdentity),
+		"identity":   nullableStr(pkgIdentity),
 		"papVersion": getStr(manifest, "papVersion"),
-		"path":      nil, // excluded-ish but schema allows; set null for determinism
+		"path":       nil, // excluded-ish but schema allows; set null for determinism
 	}
 
 	// policy
@@ -160,12 +160,12 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 		normInput = computedNorm
 	}
 	report["identities"] = map[string]interface{}{
-		"packageIdentity":          nullableStr(pkgIdentity),
-		"artifacts":               artifactsArr,
-		"sources":                 sourcesArr,
-		"normalizedInputDigest":   normInput,
-		"extensionClosureDigest":  nil,
-		"checkerIdentity":         identity.CheckerIdentity,
+		"packageIdentity":            nullableStr(pkgIdentity),
+		"artifacts":                  artifactsArr,
+		"sources":                    sourcesArr,
+		"normalizedInputDigest":      normInput,
+		"extensionClosureDigest":     nil,
+		"checkerIdentity":            identity.CheckerIdentity,
 		"verificationRecordIdentity": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
 	}
 
@@ -283,7 +283,7 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 			checkRecords = append(checkRecords, rec)
 		}
 	}
-	// policy-only required checks that are not declared: evaluate? If not declared in checkSpecs, no record? 
+	// policy-only required checks that are not declared: evaluate? If not declared in checkSpecs, no record?
 	// For our cases none. Skip.
 
 	// dimensions.checks.results
@@ -400,7 +400,7 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 								if src := findSource(manifest, sid); src != nil {
 									if getStr(src, "path") == "" {
 										sourcesAvailability = "UNAVAILABLE"
-																	}
+									}
 								}
 							}
 						}
@@ -447,17 +447,17 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 			"artifacts": integrityArtifacts,
 		},
 		"sources": map[string]interface{}{
-			"integrity":   sourcesIntegrity,
+			"integrity":    sourcesIntegrity,
 			"availability": sourcesAvailability,
 		},
 		"signature": map[string]interface{}{
 			"validity": signatureValidity,
 		},
 		"trust": map[string]interface{}{
-			"signerIdentity":      trustSigner,
-			"policyDecision":      trustPolicyDecision,
-			"checkerRecognition":  trustChecker,
-			"profileRecognition":  trustProfile,
+			"signerIdentity":     trustSigner,
+			"policyDecision":     trustPolicyDecision,
+			"checkerRecognition": trustChecker,
+			"profileRecognition": trustProfile,
 		},
 		"checks": map[string]interface{}{
 			"results": checkResults,
@@ -595,14 +595,14 @@ func VerifyPackage(p *pkg.Package, opts Opts, now string) (map[string]interface{
 	// undeclared scan completed assumed true
 
 	coverage := map[string]interface{}{
-		"requiredChecks":       requiredChecksList,
-		"checksEvaluated":      checksEvaluated,
-		"checksPassed":         checksPassed,
-		"checksFailed":         checksFailed,
-		"checksUnsupported":    checksUnsupported,
-		"checksNotEvaluated":   checksNotEvaluated,
-		"requiredDimensions":   requiredDims,
-		"dimensionsEvaluated":  dimsEvaluated,
+		"requiredChecks":      requiredChecksList,
+		"checksEvaluated":     checksEvaluated,
+		"checksPassed":        checksPassed,
+		"checksFailed":        checksFailed,
+		"checksUnsupported":   checksUnsupported,
+		"checksNotEvaluated":  checksNotEvaluated,
+		"requiredDimensions":  requiredDims,
+		"dimensionsEvaluated": dimsEvaluated,
 		"full":                full,
 	}
 
@@ -894,7 +894,7 @@ func computeNormalizedInputDigest(manifest map[string]interface{}, p *pkg.Packag
 		return ""
 	}
 	type inp struct {
-		path string
+		path  string
 		bytes []byte
 	}
 	var list []inp

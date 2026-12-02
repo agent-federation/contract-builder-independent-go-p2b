@@ -26,6 +26,9 @@ func init() {
 		if !strings.HasSuffix(path, ".go") {
 			return nil
 		}
+		if strings.HasSuffix(path, "_test.go") {
+			return nil
+		}
 		b, err := fs.ReadFile(implroot.FS, path)
 		if err != nil {
 			return nil
@@ -37,8 +40,8 @@ func init() {
 	sort.Slice(files, func(i, j int) bool { return files[i].Path < files[j].Path })
 	ImplementationDigest = closure.Digest("checker", CheckerID, CheckerVersion, files, nil)
 	obj := map[string]interface{}{
-		"id":                 CheckerID,
-		"version":            CheckerVersion,
+		"id":                   CheckerID,
+		"version":              CheckerVersion,
 		"implementationDigest": ImplementationDigest,
 	}
 	canon := jcs.Marshal(obj)

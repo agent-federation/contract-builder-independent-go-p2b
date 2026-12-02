@@ -12,8 +12,8 @@ import (
 
 // Value types: nil, bool, int64, string, []interface{}, map[string]interface{}
 type Parser struct {
-	s   string
-	i   int
+	s string
+	i int
 }
 
 func Parse(data []byte) (interface{}, error) {
@@ -184,7 +184,7 @@ func validUnicodeScalars(s string) bool {
 		if r == 0xFFFD {
 			// could be literal replacement char; allowed? I-JSON strings can contain U+FFFD. We'll allow.
 		}
-		if (r >= 0xD800 && r <= 0xDFFF) {
+		if r >= 0xD800 && r <= 0xDFFF {
 			return false
 		}
 	}
@@ -393,7 +393,9 @@ func marshalValue(b *strings.Builder, v interface{}) {
 		if rv.Kind() == reflect.Slice {
 			b.WriteByte('[')
 			for i := 0; i < rv.Len(); i++ {
-				if i > 0 { b.WriteByte(',') }
+				if i > 0 {
+					b.WriteByte(',')
+				}
 				marshalValue(b, rv.Index(i).Interface())
 			}
 			b.WriteByte(']')
@@ -404,10 +406,14 @@ func marshalValue(b *strings.Builder, v interface{}) {
 			keys := rv.MapKeys()
 			// sort keys as strings
 			sks := make([]string, 0, len(keys))
-			for _, k := range keys { sks = append(sks, k.String()) }
+			for _, k := range keys {
+				sks = append(sks, k.String())
+			}
 			sort.Strings(sks)
 			for i, k := range sks {
-				if i > 0 { b.WriteByte(',') }
+				if i > 0 {
+					b.WriteByte(',')
+				}
 				b.WriteString(escapeString(k))
 				b.WriteByte(':')
 				marshalValue(b, rv.MapIndex(reflect.ValueOf(k)).Interface())
