@@ -347,9 +347,12 @@ func evalSourceQuote(p *pkg.Package, manifest map[string]interface{}, pkgIdentit
 						}
 						srcLen := int64(len(srcData))
 						if start < 0 || end < start || end > srcLen {
-							// range failure: FAIL, no span
+							// F73 repair: a binding whose range fails step 2 of RFC 8.5
+							// is NOT evaluated - step 4 says it emits no span, and the
+							// 8.2 evidence table asks for one source-span per evaluated
+							// binding. Counting it here made scope.evaluated contradict
+							// the witness list. The reference reports evaluated: 0.
 							hasFailure = true
-							evaluatedCount++
 							continue
 						}
 						extracted := srcData[start:end]
