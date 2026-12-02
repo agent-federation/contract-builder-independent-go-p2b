@@ -31,7 +31,18 @@ checksum fails, stop and report it.
 
 ## Build and test
 
-<!-- Replace with the real commands for this implementation. -->
+Build:
+```bash
+cd impl && go build -o ../pap-verifier ./cmd/pap
+```
+Test:
+```bash
+cd impl && go test ./...
+```
+Run:
+```bash
+./pap-verifier verify . --trust-policy ../trust-policy/unsigned-valid.json --format json --now 2026-11-02T00:00:00Z
+```
 
 The build and test commands, the verifier's entry point, and the toolchain version are decisions
 of this implementation and must be recorded in the implementation report (`AGENT_BRIEF.md` §9–§10).
